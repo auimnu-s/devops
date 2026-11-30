@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: minggu-01/app-sentra
+
 jobs:
   lint-test:
     runs-on: ubuntu-24.04
@@ -20,6 +24,8 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.11"
+      - name: Pasang shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
       - name: Lint dan unit test
         run: ./ci.sh lint test
 
