@@ -6,6 +6,7 @@ VENV_DIR="$APP_DIR/.venv"
 PORT="${PORT:-5000}"
 
 # shellcheck source=lib/common.sh
+# shellcheck disable=SC1091
 source "$APP_DIR/lib/common.sh"
 
 check_python() {
