@@ -132,7 +132,7 @@ jobs:
           PY
           } >> "$GITHUB_STEP_SUMMARY"
 
-  promote-staging:
+promote-staging:
     needs: image
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
@@ -147,6 +147,7 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Promosikan image ke staging tanpa build ulang
+        working-directory: .
         run: |
           SUMBER="$REPO:sha-${GITHUB_SHA::7}"
           docker buildx imagetools create -t "$REPO:staging" "$SUMBER"
