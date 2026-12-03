@@ -132,7 +132,7 @@ jobs:
           PY
           } >> "$GITHUB_STEP_SUMMARY"
 
-promote-staging:
+  promote-staging:
     needs: image
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
