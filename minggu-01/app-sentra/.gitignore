@@ -7,3 +7,7 @@ app.log
 ringkasan-log.txt
 kredensial-latihan.txt
 laporan-test.xml
+htmlcov/
+.coverage
+coverage.xml
+laporan-integrasi.xml
